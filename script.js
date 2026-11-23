@@ -1,5 +1,5 @@
 // =========================================================
-// E-portfolio Tomas Billaud · Onglets, "Tout voir" & FR/EN
+// E-portfolio Tomas Billaud · Onglets, Historique, "Tout voir" & FR/EN
 // =========================================================
 
 const root = document.documentElement;
@@ -19,7 +19,7 @@ if (langToggle) {
     });
 }
 
-// --- 2. Vrais onglets + option "Tout voir" ---
+// --- 2. Vrais onglets + option "Tout voir" + support bouton Retour ---
 const tabs = document.querySelectorAll('.tab[data-tab]');
 const panels = document.querySelectorAll('.tab-panel[data-panel]');
 const allToggle = document.querySelector('.all-toggle');
@@ -39,8 +39,9 @@ function showTab(tabId, scrollToTop = true) {
         const isActive = t.dataset.tab === tabId;
         t.classList.toggle('active', isActive);
         t.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        if (isActive && tabsBar) {
-            const left = t.offsetLeft - (tabsBar.clientWidth / 2) + (t.offsetWidth / 2);
+        if (isActive && tabsBar && tabsBar.scrollWidth > tabsBar.clientWidth) {
+            const relLeft = t.offsetLeft - tabsBar.offsetLeft;
+            const left = relLeft - (tabsBar.clientWidth / 2) + (t.offsetWidth / 2);
             tabsBar.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
         }
     });
@@ -60,11 +61,42 @@ function showAll() {
     });
 }
 
+function navigateToHash(hash, smooth = false) {
+    const clean = (hash || '').replace(/^#/, '');
+    if (!clean) {
+        showTab('accueil', smooth);
+        return;
+    }
+    const directPanel = document.querySelector(`.tab-panel[data-panel="${clean}"]`);
+    if (directPanel) {
+        if (body.classList.contains('show-all')) {
+            directPanel.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
+        } else {
+            showTab(clean, smooth);
+        }
+        return;
+    }
+    const targetEl = document.getElementById(clean);
+    const parentPanel = targetEl ? targetEl.closest('.tab-panel[data-panel]') : null;
+    if (parentPanel) {
+        if (!body.classList.contains('show-all')) {
+            showTab(parentPanel.dataset.panel, false);
+        }
+        requestAnimationFrame(() => {
+            targetEl.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
+        });
+    } else {
+        showTab('accueil', smooth);
+    }
+}
+
 tabs.forEach(t => {
     t.addEventListener('click', () => {
         const id = t.dataset.tab;
         showTab(id, true);
-        if (history.replaceState) history.replaceState(null, '', '#' + id);
+        if (history.pushState && location.hash !== '#' + id) {
+            history.pushState({ tab: id }, '', '#' + id);
+        }
     });
 });
 
@@ -73,18 +105,23 @@ document.querySelectorAll('[data-tab-link]').forEach(link => {
         e.preventDefault();
         const tabId = link.dataset.tabLink;
         const scrollTargetId = link.dataset.scrollTarget;
+        const hashTarget = scrollTargetId || tabId;
 
         if (body.classList.contains('show-all')) {
-            const el = document.getElementById(scrollTargetId || tabId);
+            const el = document.getElementById(hashTarget);
             if (el) el.scrollIntoView({ behavior: 'smooth' });
         } else {
             showTab(tabId, !scrollTargetId);
             if (scrollTargetId) {
-                const el = document.getElementById(scrollTargetId);
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
+                requestAnimationFrame(() => {
+                    const el = document.getElementById(scrollTargetId);
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                });
             }
         }
-        if (history.replaceState) history.replaceState(null, '', '#' + (scrollTargetId || tabId));
+        if (history.pushState && location.hash !== '#' + hashTarget) {
+            history.pushState({ tab: tabId, target: hashTarget }, '', '#' + hashTarget);
+        }
     });
 });
 
@@ -92,32 +129,20 @@ if (allToggle) {
     allToggle.addEventListener('click', () => {
         if (body.classList.contains('show-all')) {
             const current = (location.hash || '#accueil').slice(1);
-            const targetPanel = document.querySelector(`.tab-panel[data-panel="${current}"]`)
-                ? current
-                : 'accueil';
-            showTab(targetPanel, true);
+            navigateToHash(current, true);
         } else {
             showAll();
         }
     });
 }
 
-// Initialisation selon le hash éventuel (#ppp, #mobilite, #contact, etc.)
-const initialHash = (location.hash || '').slice(1);
-if (initialHash) {
-    const directPanel = document.querySelector(`.tab-panel[data-panel="${initialHash}"]`);
-    if (directPanel) {
-        showTab(initialHash, false);
-    } else {
-        const targetEl = document.getElementById(initialHash);
-        const parentPanel = targetEl ? targetEl.closest('.tab-panel[data-panel]') : null;
-        if (parentPanel) {
-            showTab(parentPanel.dataset.panel, false);
-            requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: 'auto' }));
-        } else {
-            showTab('accueil', false);
-        }
-    }
-} else {
-    showTab('accueil', false);
-}
+window.addEventListener('popstate', () => {
+    navigateToHash(location.hash, false);
+});
+
+window.addEventListener('hashchange', () => {
+    navigateToHash(location.hash, true);
+});
+
+// Initialisation selon le hash éventuel (#ppp, #mobilite, #ppp-docs, #contact, etc.)
+navigateToHash(location.hash, false);

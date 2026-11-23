@@ -3,11 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tomas Billaud · E-portfolio</title>
-    <meta name="description" content="E-portfolio de Tomas Billaud, élève-ingénieur ENSEEIHT (Toulouse INP), Sciences du Numérique, majeure HPC & Big Data.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400&family=B612+Mono&display=swap" rel="stylesheet">
+    <title>Tomas Billaud · E-portfolio — ENSEEIHT HPC &amp; Big Data</title>
+    <meta name="description" content="E-portfolio de Tomas Billaud, élève-ingénieur en 2e année à l'ENSEEIHT (Toulouse INP), Sciences du Numérique, majeure HPC &amp; Big Data. Recherche de stage été 2027 (IA, Data, Calcul scientifique / HPC).">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tomas Billaud · E-portfolio (ENSEEIHT · HPC &amp; Big Data)">
+    <meta property="og:description" content="Élève-ingénieur 2A à l'ENSEEIHT (Toulouse INP, majeure HPC &amp; Big Data). Projets IA/HPC, mobilité internationale et dossier PPP.">
+    <meta property="og:image" content="https://tomas-bil.github.io/Billaud-Tomas-E-portfolio/photo.jpg">
+    <meta property="og:url" content="https://tomas-bil.github.io/Billaud-Tomas-E-portfolio/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Tomas Billaud · E-portfolio (ENSEEIHT · HPC &amp; Big Data)">
+    <meta name="twitter:description" content="Élève-ingénieur 2A à l'ENSEEIHT (Toulouse INP, majeure HPC &amp; Big Data). Projets IA/HPC, mobilité internationale et dossier PPP.">
+    <meta name="twitter:image" content="https://tomas-bil.github.io/Billaud-Tomas-E-portfolio/photo.jpg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
@@ -21,22 +28,28 @@
 
         <nav class="tabs" role="tablist" aria-label="Navigation principale">
             <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="accueil">
-                <span lang="fr">Accueil</span><span lang="en">Welcome</span>
+                <span class="tab-full"><span lang="fr">Accueil</span><span lang="en">Welcome</span></span>
+                <span class="tab-short"><span lang="fr">Accueil</span><span lang="en">Home</span></span>
             </button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-tab="parcours">
-                <span lang="fr">Parcours ingénieur</span><span lang="en">Engineering</span>
+                <span class="tab-full"><span lang="fr">Parcours ingénieur</span><span lang="en">Engineering</span></span>
+                <span class="tab-short"><span lang="fr">Parcours</span><span lang="en">Course</span></span>
             </button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-tab="mobilite">
-                <span lang="fr">Mobilité</span><span lang="en">Mobility</span>
+                <span class="tab-full"><span lang="fr">Mobilité</span><span lang="en">Mobility</span></span>
+                <span class="tab-short"><span lang="fr">Mobilité</span><span lang="en">Mobility</span></span>
             </button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-tab="rse">
-                <span lang="fr">RSE &amp; Engagement</span><span lang="en">Sustainability</span>
+                <span class="tab-full"><span lang="fr">RSE &amp; Engagement</span><span lang="en">Sustainability</span></span>
+                <span class="tab-short"><span lang="fr">RSE</span><span lang="en">CSR</span></span>
             </button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-tab="sport">
-                <span lang="fr">Sport &amp; Passions</span><span lang="en">Sport &amp; Activities</span>
+                <span class="tab-full"><span lang="fr">Sport &amp; Passions</span><span lang="en">Sport &amp; Activities</span></span>
+                <span class="tab-short"><span lang="fr">Sport</span><span lang="en">Sport</span></span>
             </button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-tab="ppp">
-                <span lang="fr">PPP &amp; Carrière</span><span lang="en">Career · PPP</span>
+                <span class="tab-full"><span lang="fr">PPP &amp; Carrière</span><span lang="en">Career · PPP</span></span>
+                <span class="tab-short"><span>PPP</span></span>
             </button>
         </nav>
 
@@ -59,26 +72,64 @@
     <div class="tab-panel active" id="accueil" data-panel="accueil">
         <section class="hero wrap">
             <div class="hero-text">
-                <p class="eyebrow">ENSEEIHT · Sciences du Numérique · HPC &amp; Big Data</p>
-                <h1>Tomas Billaud</h1>
-                <p class="subtitle">HPC · Big Data · IA</p>
+                <div class="hero-head-row">
+                    <div>
+                        <p class="eyebrow">ENSEEIHT · Sciences du Numérique · HPC &amp; Big Data</p>
+                        <h1>Tomas Billaud</h1>
+                        <p class="subtitle">
+                            <span lang="fr">Futur ingénieur IA, Data &amp; Calcul scientifique</span>
+                            <span lang="en">Future AI, Data &amp; Scientific Computing Engineer</span>
+                        </p>
+                    </div>
+                    <figure class="hero-photo-mobile" aria-hidden="true">
+                        <picture>
+                            <source srcset="photo.webp" type="image/webp">
+                            <img src="photo.jpg" alt="" width="644" height="800">
+                        </picture>
+                    </figure>
+                </div>
                 <p class="lead" lang="fr">Élève-ingénieur en 2<sup>e</sup> année à l'ENSEEIHT (Toulouse INP, majeure <strong>HPC &amp; Big Data</strong>) après une prépa PT*. Double diplômé d'un High School Diploma américain (cursus en anglais), je recherche un stage de <strong>début juin à mi-septembre 2027</strong> en intelligence artificielle, ingénierie data ou calcul scientifique / HPC.</p>
                 <p class="lead" lang="en">Second-year engineering student at ENSEEIHT (Toulouse INP, <strong>HPC &amp; Big Data</strong> major) following a PT* preparatory program. Graduate of a US High School Dual Diploma (100% in English), I am seeking an internship from <strong>early June to mid-September 2027</strong> in artificial intelligence, data engineering, or scientific computing / HPC.</p>
                 <div class="actions">
                     <a class="btn btn-primary" href="CV_Tomas_Billaud_FR.pdf" target="_blank" rel="noopener" lang="fr">Voir mon CV (PDF)</a>
                     <a class="btn btn-primary" href="CV_Tomas_Billaud_EN.pdf" target="_blank" rel="noopener" lang="en">View my CV (PDF)</a>
                     <a class="btn" href="https://www.linkedin.com/in/tomas-billaud-04683a405/" target="_blank" rel="noopener">LinkedIn</a>
-                    <a class="link-contact" href="#ppp" data-tab-link="ppp"><span lang="fr">Accéder au PPP</span><span lang="en">View PPP tab</span> →</a>
-                    <a class="link-contact" href="#contact" data-tab-link="accueil" data-scroll-target="contact"><span lang="fr">Me contacter</span><span lang="en">Contact</span> →</a>
+                    <a class="link-contact" href="#ppp" data-tab-link="ppp"><span lang="fr">Voir mon projet PPP</span><span lang="en">View my PPP project</span> →</a>
                 </div>
             </div>
             <figure class="hero-photo">
-                <img src="photo.jpg" alt="Portrait de Tomas Billaud" width="900" height="1117">
+                <picture>
+                    <source srcset="photo.webp" type="image/webp">
+                    <img src="photo.jpg" alt="Portrait de Tomas Billaud" width="644" height="800">
+                </picture>
             </figure>
         </section>
 
+        <!-- Bandeau de chiffres clés sous le Hero -->
+        <div class="wrap hero-kpis">
+            <div class="kpi-row kpi-row-4">
+                <div class="kpi">
+                    <span class="kpi-val">2A ENSEEIHT</span>
+                    <span class="kpi-label"><span lang="fr">Sciences du Numérique · HPC &amp; Big Data (ex-CPGE PT*)</span><span lang="en">Computer Science · HPC &amp; Big Data (ex-CPGE PT*)</span></span>
+                </div>
+                <div class="kpi">
+                    <span class="kpi-val"><span lang="fr">Juin → mi-sept. 2027</span><span lang="en">Jun → mid-Sep 2027</span></span>
+                    <span class="kpi-label"><span lang="fr">Disponibilité stage 2A (14–15 sem. · France &amp; Europe)</span><span lang="en">2nd-year internship window (14–15 wks · France &amp; Europe)</span></span>
+                </div>
+                <div class="kpi">
+                    <span class="kpi-val">FR · EN · ES</span>
+                    <span class="kpi-label"><span lang="fr">Bilingue académique EN (Dual Diploma US) · ES B1/B2</span><span lang="en">Academic bilingual EN (US Dual Diploma) · ES B1/B2</span></span>
+                </div>
+                <div class="kpi">
+                    <span class="kpi-val">≥ 17 <span lang="fr">sem.</span><span lang="en">wks</span></span>
+                    <span class="kpi-label"><span lang="fr">Mobilité internationale CTI planifiée (&lt; 1,2 t CO<sub>2</sub>e)</span><span lang="en">Planned CTI international mobility (&lt; 1.2 t CO<sub>2</sub>e)</span></span>
+                </div>
+            </div>
+        </div>
+
         <section class="block wrap" id="about">
             <div class="block-header">
+                <p class="sec-num">01 · <span lang="fr">Profil</span><span lang="en">Profile</span></p>
                 <h2><span lang="fr">À propos</span><span lang="en">About</span></h2>
             </div>
             <div class="block-content two-col">
@@ -91,6 +142,7 @@
 
         <section class="block wrap" id="interests">
             <div class="block-header">
+                <p class="sec-num">02 · <span lang="fr">Axes techniques</span><span lang="en">Technical focus</span></p>
                 <h2><span lang="fr">Domaines d'intérêt</span><span lang="en">Areas of interest</span></h2>
             </div>
             <div class="block-content">
@@ -121,6 +173,7 @@
 
         <section class="block wrap" id="contact">
             <div class="block-header">
+                <p class="sec-num">03 · <span lang="fr">Coordonnées</span><span lang="en">Get in touch</span></p>
                 <h2>Contact</h2>
             </div>
             <div class="block-content">
@@ -154,6 +207,7 @@
     <div class="tab-panel" id="parcours" data-panel="parcours">
         <section class="block wrap" id="education">
             <div class="block-header">
+                <p class="sec-num">01 · <span lang="fr">Cursus</span><span lang="en">Education</span></p>
                 <h2><span lang="fr">Formation académique</span><span lang="en">Academic background</span></h2>
             </div>
             <div class="block-content">
@@ -161,7 +215,7 @@
                     <div class="g-axis"><span style="--s:0">2020</span><span style="--s:1">2021</span><span style="--s:2">2022</span><span style="--s:3">2023</span><span style="--s:4">2024</span><span style="--s:5">2025</span><span style="--s:6">2026</span><span style="--s:7">2027</span><span style="--s:8">2028</span><span style="--s:9">2029</span></div>
                     <div class="g-row"><span class="g-bar" style="--s:0;--e:3"><span lang="fr">Bac · Dual Diploma US</span><span lang="en">Baccalauréat · US Dual Diploma</span></span></div>
                     <div class="g-row"><span class="g-bar" style="--s:3;--e:5">CPGE PT*</span></div>
-                    <div class="g-row"><span class="g-bar" style="--s:5;--e:7">ENSEEIHT 1A–2A</span><span class="g-bar g-plan" style="--s:7;--e:8"><span lang="fr">Mobilité / Césure</span><span lang="en">Mobility / Gap year</span></span><span class="g-bar g-plan" style="--s:8;--e:9">3A</span></div>
+                    <div class="g-row"><span class="g-bar" style="--s:5;--e:7">ENSEEIHT 1A–2A</span><span class="g-bar g-plan" style="--s:7;--e:8"><span lang="fr">Césure / DD</span><span lang="en">Gap / DD</span></span><span class="g-bar g-plan" style="--s:8;--e:9">3A</span></div>
                     <div class="g-row g-jobs"><span class="g-dot" style="--s:4.5">Mama Shelter</span><span class="g-dot" style="--s:6.45"><span lang="fr">Agroalimentaire</span><span lang="en">Food industry</span></span></div>
                 </div>
                 <p class="g-legend" aria-hidden="true">
@@ -201,6 +255,7 @@
 
         <section class="block wrap" id="skills">
             <div class="block-header">
+                <p class="sec-num">02 · <span lang="fr">Bagage technique</span><span lang="en">Technical stack</span></p>
                 <h2><span lang="fr">Compétences</span><span lang="en">Skills</span></h2>
             </div>
             <div class="block-content">
@@ -235,6 +290,7 @@
 
         <section class="block wrap" id="projects">
             <div class="block-header">
+                <p class="sec-num">03 · <span lang="fr">Réalisations</span><span lang="en">Engineering work</span></p>
                 <h2><span lang="fr">Projets techniques</span><span lang="en">Technical projects</span></h2>
             </div>
             <div class="block-content">
@@ -309,6 +365,7 @@
     <div class="tab-panel" id="mobilite" data-panel="mobilite">
         <section class="block wrap" id="mobility-roadmap">
             <div class="block-header">
+                <p class="sec-num">01 · <span lang="fr">Projet international &amp; bilan carbone</span><span lang="en">International plan &amp; carbon footprint</span></p>
                 <h2><span lang="fr">Mobilité internationale</span><span lang="en">International mobility</span></h2>
             </div>
             <div class="block-content">
@@ -436,6 +493,7 @@
     <div class="tab-panel" id="rse" data-panel="rse">
         <section class="block wrap" id="engagement">
             <div class="block-header">
+                <p class="sec-num">01 · <span lang="fr">Vie associative &amp; responsabilité</span><span lang="en">Community &amp; social responsibility</span></p>
                 <h2><span lang="fr">RSE &amp; Engagement citoyen</span><span lang="en">Sustainability &amp; Civic Engagement</span></h2>
             </div>
             <div class="block-content">
@@ -491,6 +549,7 @@
     <div class="tab-panel" id="sport" data-panel="sport">
         <section class="block wrap" id="moto">
             <div class="block-header">
+                <p class="sec-num">01 · <span lang="fr">Passion mécanique</span><span lang="en">Mechanical passion</span></p>
                 <h2><span lang="fr">Sport &amp; passions</span><span lang="en">Sport &amp; activities</span></h2>
             </div>
             <div class="block-content">
@@ -500,13 +559,19 @@
                         <p lang="fr">La moto est une passion à part entière. Elle m'a appris l'anticipation et la gestion du risque en conditions réelles : lire la route, garder de la marge, savoir qu'une erreur se paie tout de suite. C'est aussi ce qui me rapproche du MotoGP comme de la F1.</p>
                         <p lang="en">Riding is a passion in its own right. It taught me anticipation and real-world risk management: reading the road, keeping a margin, knowing a mistake is paid for immediately. It is also what draws me to MotoGP as much as to F1.</p>
                     </div>
-                    <figure class="photo"><img src="photos/moto.jpg" alt="Suzuki SV650S" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+                    <figure class="photo">
+                        <picture>
+                            <source srcset="photos/moto.webp" type="image/webp">
+                            <img src="photos/moto.jpg" alt="Suzuki SV650S" width="960" height="720" loading="lazy" onerror="this.closest('figure').remove()">
+                        </picture>
+                    </figure>
                 </div>
             </div>
         </section>
 
         <section class="block wrap" id="beyond">
             <div class="block-header">
+                <p class="sec-num">02 · <span lang="fr">Endurance &amp; arts martiaux</span><span lang="en">Endurance &amp; martial arts</span></p>
                 <h2><span lang="fr">Pratiques sportives</span><span lang="en">Sports</span></h2>
             </div>
             <div class="block-content">
@@ -529,8 +594,18 @@
                     <span class="rs-zero">0</span>
                 </div>
                 <div class="gallery">
-                    <figure class="photo"><img src="photos/run-tut.jpg" alt="Toulouse Urban Trail" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-                    <figure class="photo"><img src="photos/run-finish.jpg" alt="Arrivée de course à pied" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+                    <figure class="photo">
+                        <picture>
+                            <source srcset="photos/run-tut.webp" type="image/webp">
+                            <img src="photos/run-tut.jpg" alt="Toulouse Urban Trail" width="960" height="654" loading="lazy" onerror="this.closest('figure').remove()">
+                        </picture>
+                    </figure>
+                    <figure class="photo">
+                        <picture>
+                            <source srcset="photos/run-finish.webp" type="image/webp">
+                            <img src="photos/run-finish.jpg" alt="Arrivée de course à pied" width="720" height="960" loading="lazy" onerror="this.closest('figure').remove()">
+                        </picture>
+                    </figure>
                 </div>
             </div>
         </section>
@@ -540,77 +615,98 @@
          ONGLET 6 : PROJET PROFESSIONNEL (PPP) & CARRIÈRE
          ========================================================= -->
     <div class="tab-panel" id="ppp" data-panel="ppp">
+
+        <!-- Sommaire rapide de l'onglet PPP -->
+        <nav class="wrap ppp-subnav" aria-label="Sommaire du PPP">
+            <span class="subnav-label"><span lang="fr">Sommaire PPP :</span><span lang="en">PPP sections:</span></span>
+            <a href="#ppp-overview" data-tab-link="ppp" data-scroll-target="ppp-overview"><span lang="fr">01. Trajectoire</span><span lang="en">01. Roadmap</span></a>
+            <a href="#ppp-docs" data-tab-link="ppp" data-scroll-target="ppp-docs"><span lang="fr">02. Offres &amp; Dossiers</span><span lang="en">02. Offers &amp; Files</span></a>
+            <a href="#ppp-slides" data-tab-link="ppp" data-scroll-target="ppp-slides"><span lang="fr">03. Slides jury</span><span lang="en">03. Jury slides</span></a>
+            <a href="#ppp-network" data-tab-link="ppp" data-scroll-target="ppp-network"><span lang="fr">04. Réseau</span><span lang="en">04. Network</span></a>
+            <a href="#ppp-work" data-tab-link="ppp" data-scroll-target="ppp-work"><span lang="fr">05. Expériences</span><span lang="en">05. Experience</span></a>
+            <a href="#ppp-sources" data-tab-link="ppp" data-scroll-target="ppp-sources"><span lang="fr">06. Sources</span><span lang="en">06. Sources</span></a>
+        </nav>
+
         <section class="block wrap" id="ppp-overview">
             <div class="block-header">
+                <p class="sec-num">01 · <span lang="fr">Vision &amp; feuille de route 2027–2030+</span><span lang="en">Vision &amp; 2027–2030+ roadmap</span></p>
                 <h2><span lang="fr">Projet Professionnel Personnel (PPP)</span><span lang="en">Personal &amp; Professional Project (PPP)</span></h2>
             </div>
             <div class="block-content">
                 <p class="intro" lang="fr">Mon projet professionnel relie mon double socle <strong>physique / mécanique (CPGE PT*)</strong> et <strong>informatique / calcul haute performance (ENSEEIHT — majeure HPC &amp; Big Data)</strong> vers des métiers d'<strong>ingénieur IA / Machine Learning</strong>, <strong>Data Engineer</strong> ou <strong>ingénieur calcul scientifique &amp; simulation</strong>.</p>
                 <p class="intro" lang="en">My career project combines my dual <strong>physics / mechanics (CPGE PT*)</strong> and <strong>computer science / high-performance computing (ENSEEIHT — HPC &amp; Big Data major)</strong> foundation towards <strong>AI / Machine Learning Engineer</strong>, <strong>Data Engineer</strong>, or <strong>Scientific Computing &amp; Simulation Engineer</strong> roles.</p>
 
-                <h3 class="sub-head"><span lang="fr">Offres illustratives ciblées (Stage 2A été 2027 &amp; Césure)</span><span lang="en">Illustrative target internships (Summer 2027 &amp; Gap year)</span></h3>
-                <p class="intro" lang="fr">À partir d'une veille outillée sur le marché (plus de 390 offres de stage 2A et 1 000 pistes de césure analysées selon la durée 14–15 semaines, les compétences réelles et la mobilité), voici <strong>trois offres phares</strong> illustrant exactement ce que je vise :</p>
-                <p class="intro" lang="en">Based on a structured market watch (390+ summer internship postings and 1,000+ gap-year openings filtered by 14–15 week availability, verified skills and mobility), here are <strong>three flagship offers</strong> illustrating what I am targeting:</p>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th scope="col"><span lang="fr">Offre ciblée</span><span lang="en">Target offer</span></th>
-                                <th scope="col"><span lang="fr">Lieu, format &amp; échéance</span><span lang="en">Location, format &amp; timeline</span></th>
-                                <th scope="col"><span lang="fr">Missions &amp; lien avec mon profil</span><span lang="en">Missions &amp; profile fit</span></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>CERN — OPENLAB Summer Student 2027</strong><span class="muted-note">Calcul scientifique · HPC · IA</span></td>
-                                <td><span lang="fr">Genève (Suisse) · 9 sem. (dès juin 2027)<br><span class="tag">Clôture : 21 janv. 2027</span></span><span lang="en">Geneva (Switzerland) · 9 wks (from June 2027)<br><span class="tag">Deadline: 21 Jan 2027</span></span></td>
-                                <td><span lang="fr">Projet technique au sein d'une équipe calcul du CERN (HPC, IA, Data, C++, Python) + cycle de conférences. Valorise mon socle C/Unix, HPC &amp; Big Data et mon profil bilingue.</span><span lang="en">Technical computing project within a CERN team (HPC, AI, Data, C++, Python) + openlab IT lecture series. Leverages my C/Unix, HPC &amp; Big Data background and fluent English.</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Ducati Motor Holding — R&amp;D Engine Testing</strong><span class="muted-note">Req #626 · ML / Analytics / Moto</span></td>
-                                <td><span lang="fr">Bologne (Italie) · Été 2027 ou césure 6 mois<br><span class="tag">UE · Sans visa</span></span><span lang="en">Bologna (Italy) · Summer 2027 or 6-mo gap year<br><span class="tag">EU · No visa</span></span></td>
-                                <td><span lang="fr">Prototypage logiciel, pipelines ML/LLM et analyse de données capteurs sur bancs d'essais moteurs (<em>Reparto Collaudi</em>). Pont idéal entre ma prépa PT*, l'IA/Python et ma passion moto.</span><span lang="en">Software prototyping, ML/LLM pipelines and engine test-bench sensor analytics (<em>Reparto Collaudi</em>). Ideal bridge between my PT* physics base, Python/AI skills and motorcycling passion.</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>XXII Group — IA &amp; Computer Vision</strong><span class="muted-note">CORE® · Robotique · France</span></td>
-                                <td><span lang="fr">Puteaux (La Défense) · 3,5 mois (juin–sept. 2027)<br><span class="tag">Entretien visio · 24/09</span></span><span lang="en">La Défense (Paris) · 3.5 mos (Jun–Sep 2027)<br><span class="tag">Video interview · 24/09</span></span></td>
-                                <td><span lang="fr">Traitement de données, vision par ordinateur et virage robotique. Premier entretien passé avec le Lead AI Engineer ; relance planifiée début janvier 2027.</span><span lang="en">Data processing, computer vision and robotics shift. Initial video interview held with the Lead AI Engineer; follow-up scheduled for early January 2027.</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                <h3 class="sub-head"><span lang="fr">Schéma de trajectoire &amp; embranchements (Plans A, B, C)</span><span lang="en">Career trajectory diagram &amp; branches (Plans A, B, C)</span></h3>
 
-                <ol class="steps">
-                    <li>
-                        <span class="step-period"><span lang="fr">Été 2027 · Juin – mi-sept.</span><span lang="en">Summer 2027 · Jun – mid-Sep</span></span>
-                        <p lang="fr"><strong>Stage assistant ingénieur 2A (14–15 semaines)</strong> en IA, ingénierie data, calcul scientifique / HPC ou simulation (ex. CERN openlab, XXII Group, Ducati R&amp;D).</p>
-                        <p lang="en"><strong>2nd-year engineering internship (14–15 weeks)</strong> in AI, data engineering, scientific computing / HPC or simulation (e.g. CERN openlab, XXII Group, Ducati R&amp;D).</p>
-                    </li>
-                    <li>
-                        <span class="step-period">2027–2028</span>
-                        <p lang="fr"><strong>Mobilité internationale</strong> : Double diplôme (Cranfield / DCU), échange Erasmus+ (UPC / UPM / NTNU) ou année de césure en Europe (2 × 6 mois).</p>
-                        <p lang="en"><strong>International mobility</strong>: Double degree (Cranfield / DCU), Erasmus+ exchange (UPC / UPM / NTNU), or European gap year (2 × 6 months).</p>
-                    </li>
-                    <li>
-                        <span class="step-period"><span lang="fr">3A (M2) &amp; Après</span><span lang="en">Final year (M2) &amp; Beyond</span></span>
-                        <p lang="fr">Option finale <strong>HPC &amp; Big Data</strong> (ou MSc partenaire) et PFE de 6 mois comme tremplin vers un premier poste d'ingénieur IA / Data / Calcul scientifique.</p>
-                        <p lang="en">Final-year <strong>HPC &amp; Big Data</strong> specialisation (or partner MSc) and 6-month graduation internship leading to an AI / Data / Scientific Computing role.</p>
-                    </li>
-                </ol>
+                <div class="traj-diagram">
+                    <div class="traj-col">
+                        <div class="traj-stage">
+                            <span class="traj-period"><span lang="fr">Étape 1 · Été 2027 (14–15 sem.)</span><span lang="en">Step 1 · Summer 2027 (14–15 wks)</span></span>
+                            <h4><span lang="fr">Stage assistant ingénieur 2A</span><span lang="en">2nd-year engineering internship</span></h4>
+                            <p lang="fr">Première expérience R&amp;D en IA / Computer Vision, ingénierie data ou calcul scientifique / HPC (France ou Europe : CERN, XXII Group, Ducati R&amp;D).</p>
+                            <p lang="en">First R&amp;D immersion in AI / Computer Vision, data engineering or scientific computing / HPC (France or Europe: CERN, XXII Group, Ducati R&amp;D).</p>
+                        </div>
+                    </div>
+
+                    <div class="traj-arrow" aria-hidden="true">→</div>
+
+                    <div class="traj-col traj-branches">
+                        <div class="traj-branch">
+                            <span class="traj-badge">Plan A</span>
+                            <div>
+                                <h4><span lang="fr">Double diplôme 3A (2027–2028)</span><span lang="en">3rd-year Double Degree (2027–2028)</span></h4>
+                                <p lang="fr">Cranfield University (UK) ou DCU (Irlande) · ~52 sem. (MSc + thèse).</p>
+                                <p lang="en">Cranfield University (UK) or DCU (Ireland) · ~52 wks (MSc + thesis).</p>
+                            </div>
+                        </div>
+                        <div class="traj-branch">
+                            <span class="traj-badge">Plan B</span>
+                            <div>
+                                <h4><span lang="fr">Échange Erasmus+ S9 (2027–2028)</span><span lang="en">Erasmus+ S9 Exchange (2027–2028)</span></h4>
+                                <p lang="fr">UPC Barcelone, UPM Madrid ou NTNU Norvège + PFE S10 (20–46 sem.).</p>
+                                <p lang="en">UPC Barcelona, UPM Madrid or NTNU Norway + S10 thesis (20–46 wks).</p>
+                            </div>
+                        </div>
+                        <div class="traj-branch">
+                            <span class="traj-badge">Plan C</span>
+                            <div>
+                                <h4><span lang="fr">Année de césure en Europe (2027–2028)</span><span lang="en">European Gap Year (2027–2028)</span></h4>
+                                <p lang="fr">2 × 6 mois en entreprise (Italie, Allemagne, Espagne, Belgique · 52 sem.).</p>
+                                <p lang="en">2 × 6-month industry placements (Italy, Germany, Spain, Belgium · 52 wks).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="traj-arrow" aria-hidden="true">→</div>
+
+                    <div class="traj-col">
+                        <div class="traj-stage traj-goal">
+                            <span class="traj-period"><span lang="fr">Étape 3 · 3A (M2), PFE &amp; 2028–2030+</span><span lang="en">Step 3 · Final year, PFE &amp; 2028–2030+</span></span>
+                            <h4><span lang="fr">Ingénieur IA, Data ou Calcul scientifique</span><span lang="en">AI, Data or Scientific Computing Engineer</span></h4>
+                            <p lang="fr">Spécialisation finale <strong>HPC &amp; Big Data</strong> (ou MSc partenaire) et PFE de 6 mois vers la R&amp;D industrielle, les systèmes critiques ou le sport auto/moto.</p>
+                            <p lang="en">Final <strong>HPC &amp; Big Data</strong> track (or partner MSc) and 6-month graduation project leading to industrial R&amp;D, critical systems or motorsport.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
         <section class="block wrap" id="ppp-docs">
             <div class="block-header">
-                <h2><span lang="fr">Dossiers de candidature &amp; supports PPP</span><span lang="en">Application files &amp; PPP materials</span></h2>
+                <p class="sec-num">02 · <span lang="fr">Veille marché &amp; pièces de candidature</span><span lang="en">Market watch &amp; application files</span></p>
+                <h2><span lang="fr">Offres phares &amp; dossiers de candidature</span><span lang="en">Flagship offers &amp; application files</span></h2>
             </div>
             <div class="block-content">
+                <p class="intro" lang="fr">À partir d'une veille outillée sur le marché (plus de 390 offres de stage 2A et 1 000 pistes de césure filtrées selon la durée de 14–15 semaines, les compétences réelles et la mobilité), voici <strong>trois offres illustratives</strong> accompagnées de leurs dossiers complets (fiche de poste, lettre de motivation et CV) :</p>
+                <p class="intro" lang="en">From a structured market watch (390+ summer internship postings and 1,000+ gap-year openings filtered by 14–15 week availability, verified skills and mobility), here are <strong>three illustrative offers</strong> with their complete application files (job ad, cover letter and CV):</p>
+
                 <div class="cards">
                     <article class="card">
-                        <p class="meta">International · HPC &amp; AI · <span lang="fr">Dossier complet EN</span><span lang="en">Full EN file</span></p>
-                        <h3>CERN OPENLAB Summer Student 2027</h3>
-                        <p lang="fr">Dossier complet en anglais pour le programme estival calcul/HPC/IA du CERN à Genève (clôture le 21 janvier 2027) : fiche offre vérifiée, lettre de motivation et CV anglais.</p>
-                        <p lang="en">Complete English application file for the CERN openlab computing/HPC/AI summer programme in Geneva (deadline 21 January 2027): verified job ad, cover letter and English CV.</p>
+                        <p class="meta">Genève (Suisse) · 9 <span lang="fr">sem.</span><span lang="en">wks</span> · <span class="tag"><span lang="fr">Clôture : 21 janv. 2027</span><span lang="en">Deadline: 21 Jan 2027</span></span></p>
+                        <h3>CERN — OPENLAB Summer Student 2027</h3>
+                        <p class="role"><span lang="fr">Calcul scientifique · HPC · IA · C++ / Python</span><span lang="en">Scientific Computing · HPC · AI · C++ / Python</span></p>
+                        <p lang="fr">Projet technique au sein d'une équipe calcul du CERN à Genève et cycle de conférences IT openlab. Valorise directement mon socle C/Unix, ma majeure HPC &amp; Big Data et mon anglais bilingue.</p>
+                        <p lang="en">Technical computing project within a CERN team in Geneva plus the openlab IT lecture series. Directly leverages my C/Unix foundation, HPC &amp; Big Data major and bilingual English.</p>
                         <div class="doc-actions">
                             <a class="btn btn-primary btn-sm" href="docs/Offre_CERN_Openlab_2027.pdf" target="_blank" rel="noopener"><span lang="fr">Offre (PDF)</span><span lang="en">Job Ad (PDF)</span></a>
                             <a class="btn btn-sm" href="docs/Lettre_Motivation_CERN_EN.pdf" target="_blank" rel="noopener"><span lang="fr">Lettre EN</span><span lang="en">Cover Letter</span></a>
@@ -619,10 +715,11 @@
                     </article>
 
                     <article class="card">
-                        <p class="meta">International · R&amp;D Moto &amp; ML · <span lang="fr">Dossier complet EN</span><span lang="en">Full EN file</span></p>
+                        <p class="meta">Bologne (Italie) · Req #626 · <span class="tag"><span lang="fr">UE · Sans visa</span><span lang="en">EU · No visa</span></span></p>
                         <h3>Ducati Motor Holding — R&amp;D Engine Testing</h3>
-                        <p lang="fr">Dossier complet en anglais pour le stage R&amp;D <em>Software Developer &amp; Advanced Analytics</em> (Req #626, Bologne) : fiche offre, lettre ciblée et CV anglais.</p>
-                        <p lang="en">Complete English application file for the R&amp;D <em>Software Developer &amp; Advanced Analytics</em> internship (Req #626, Bologna): job ad, tailored cover letter and English CV.</p>
+                        <p class="role">Software Developer &amp; Advanced Analytics (ML / LLM)</p>
+                        <p lang="fr">Prototypage logiciel, pipelines ML/LLM et analyse de séries temporelles capteurs sur bancs d'essais moteurs (<em>Reparto Collaudi</em>). Pont idéal entre ma prépa PT*, mes projets IA/Python et ma passion moto.</p>
+                        <p lang="en">Software prototyping, ML/LLM pipelines and engine test-bench sensor analytics (<em>Reparto Collaudi</em>). Ideal bridge between my PT* physics foundation, Python/AI coursework and motorcycling passion.</p>
                         <div class="doc-actions">
                             <a class="btn btn-primary btn-sm" href="docs/Offre_Ducati_RD_Engine_Testing.pdf" target="_blank" rel="noopener"><span lang="fr">Offre (PDF)</span><span lang="en">Job Ad (PDF)</span></a>
                             <a class="btn btn-sm" href="docs/Lettre_Motivation_Ducati_EN.pdf" target="_blank" rel="noopener"><span lang="fr">Lettre EN</span><span lang="en">Cover Letter</span></a>
@@ -631,10 +728,11 @@
                     </article>
 
                     <article class="card">
-                        <p class="meta">France · IA &amp; Vision · <span lang="fr">Dossier FR (norme AFNOR)</span><span lang="en">FR file (AFNOR format)</span></p>
+                        <p class="meta">Puteaux (La Défense) · 3,5 <span lang="fr">mois</span><span lang="en">mos</span> · <span class="tag"><span lang="fr">Entretien visio · 24/09</span><span lang="en">Video interview · 24/09</span></span></p>
                         <h3>XXII Group — IA &amp; Computer Vision</h3>
-                        <p lang="fr">Dossier en français suite à l'entretien visio du 24/09/2026 (CORE® / robotique, Puteaux) : lettre de motivation au format AFNOR NF Z11-001, CV français et profil LinkedIn.</p>
-                        <p lang="en">French application file following the 24/09/2026 video interview (CORE® / robotics, La Défense): AFNOR NF Z11-001 cover letter, French CV and LinkedIn profile.</p>
+                        <p class="role">CORE® · <span lang="fr">Vision par ordinateur &amp; Robotique</span><span lang="en">Computer Vision &amp; Robotics</span></p>
+                        <p lang="fr">Traitement de données, vision par ordinateur et virage robotique. Premier entretien passé avec le Lead AI Engineer ; dossier français rédigé selon la norme AFNOR NF Z11-001 (relance début janvier 2027).</p>
+                        <p lang="en">Data processing, computer vision and robotics shift. Initial video interview held with the Lead AI Engineer; French application formatted per AFNOR NF Z11-001 (follow-up early January 2027).</p>
                         <div class="doc-actions">
                             <a class="btn btn-primary btn-sm" href="docs/Lettre_Motivation_XXII_FR.pdf" target="_blank" rel="noopener"><span lang="fr">Lettre FR (AFNOR)</span><span lang="en">FR Letter (AFNOR)</span></a>
                             <a class="btn btn-sm" href="CV_Tomas_Billaud_FR.pdf" target="_blank" rel="noopener">CV FR</a>
@@ -643,7 +741,7 @@
                     </article>
 
                     <article class="card card-highlight card-wide" id="ppp-slides">
-                        <p class="meta"><span lang="fr">Jury PPP · Janvier 2027 · 6–7 slides max.</span><span lang="en">PPP Jury · January 2027 · 6–7 slides max.</span></p>
+                        <p class="meta"><span lang="fr">03 · Jury PPP · Janvier 2027 · 6–7 slides max.</span><span lang="en">03 · PPP Jury · January 2027 · 6–7 slides max.</span></p>
                         <h3><span lang="fr">Support de présentation orale (PPT / PDF)</span><span lang="en">Oral presentation slides (PPT / PDF)</span> <span class="tag"><span lang="fr">en préparation</span><span lang="en">in progress</span></span></h3>
                         <p lang="fr">Cet espace accueillera le support PDF de ma soutenance orale de janvier (6 minutes de présentation + 10 minutes d'échanges avec le jury), structuré selon les attendus CAM :</p>
                         <p lang="en">This slot will host the PDF slide deck for my January oral presentation (6-minute pitch + 10-minute Q&amp;A with the jury), structured around the CAM rubric:</p>
@@ -672,6 +770,7 @@
 
         <section class="block wrap" id="ppp-network">
             <div class="block-header">
+                <p class="sec-num">04 · <span lang="fr">Enquêtes métier</span><span lang="en">Industry outreach</span></p>
                 <h2><span lang="fr">Échanges professionnels &amp; réseau</span><span lang="en">Professional interviews &amp; networking</span></h2>
             </div>
             <div class="block-content">
@@ -702,6 +801,7 @@
 
         <section class="block wrap" id="ppp-work">
             <div class="block-header">
+                <p class="sec-num">05 · <span lang="fr">Expérience terrain</span><span lang="en">Field experience</span></p>
                 <h2><span lang="fr">Expériences professionnelles</span><span lang="en">Work experience</span></h2>
             </div>
             <div class="block-content">
@@ -736,6 +836,7 @@
 
         <section class="block wrap" id="ppp-sources">
             <div class="block-header">
+                <p class="sec-num">06 · <span lang="fr">Références &amp; conformité</span><span lang="en">References &amp; compliance</span></p>
                 <h2><span lang="fr">Sources, crédits &amp; transparence</span><span lang="en">Sources, credits &amp; disclosure</span></h2>
             </div>
             <div class="block-content">
@@ -756,7 +857,10 @@
 </main>
 
 <footer class="wrap footer">
-    <p><span lang="fr">© 2026 Tomas Billaud · Élève-ingénieur ENSEEIHT · tomas.billaud@etu.toulouse-inp.fr</span><span lang="en">© 2026 Tomas Billaud · ENSEEIHT Engineering Student · tomas.billaud@etu.toulouse-inp.fr</span></p>
+    <p>
+        <span lang="fr">© 2026 Tomas Billaud · Élève-ingénieur ENSEEIHT · tomas.billaud@etu.toulouse-inp.fr · Dernière mise à jour : novembre 2026</span>
+        <span lang="en">© 2026 Tomas Billaud · ENSEEIHT Engineering Student · tomas.billaud@etu.toulouse-inp.fr · Last updated: November 2026</span>
+    </p>
     <a href="#accueil" class="back-top" data-tab-link="accueil"><span lang="fr">Accueil ↑</span><span lang="en">Welcome ↑</span></a>
 </footer>
 
