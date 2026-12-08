@@ -1,13 +1,19 @@
 // =========================================================
-// E-portfolio Tomas Billaud · Onglets, Historique, "Tout voir" & FR/EN
+// E-portfolio Tomas Billaud · Onglets, Historique, Clavier, Langue & Copier
 // =========================================================
 
 const root = document.documentElement;
 const body = document.body;
 
-// --- 1. Langue (FR / EN) ---
+// --- 1. Langue (URL ?lang=en|fr > localStorage > défaut fr) ---
+const urlParams = new URLSearchParams(window.location.search);
+const paramLang = (urlParams.get('lang') || '').toLowerCase();
 const savedLang = localStorage.getItem('lang');
-if (savedLang === 'fr' || savedLang === 'en') {
+
+if (paramLang === 'fr' || paramLang === 'en') {
+    root.lang = paramLang;
+    localStorage.setItem('lang', paramLang);
+} else if (savedLang === 'fr' || savedLang === 'en') {
     root.lang = savedLang;
 }
 
@@ -19,13 +25,13 @@ if (langToggle) {
     });
 }
 
-// --- 2. Vrais onglets + option "Tout voir" + support bouton Retour ---
-const tabs = document.querySelectorAll('.tab[data-tab]');
+// --- 2. Vrais onglets + option "Tout voir" + support bouton Retour & Clavier ---
+const tabs = Array.from(document.querySelectorAll('.tab[data-tab]'));
 const panels = document.querySelectorAll('.tab-panel[data-panel]');
 const allToggle = document.querySelector('.all-toggle');
 const tabsBar = document.querySelector('.tabs');
 
-function showTab(tabId, scrollToTop = true) {
+function showTab(tabId, scrollToTop = true, focusTab = false) {
     if (!document.querySelector(`.tab-panel[data-panel="${tabId}"]`)) {
         tabId = 'accueil';
     }
@@ -39,10 +45,14 @@ function showTab(tabId, scrollToTop = true) {
         const isActive = t.dataset.tab === tabId;
         t.classList.toggle('active', isActive);
         t.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        if (isActive && tabsBar && tabsBar.scrollWidth > tabsBar.clientWidth) {
-            const relLeft = t.offsetLeft - tabsBar.offsetLeft;
-            const left = relLeft - (tabsBar.clientWidth / 2) + (t.offsetWidth / 2);
-            tabsBar.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+        t.setAttribute('tabindex', isActive ? '0' : '-1');
+        if (isActive) {
+            if (focusTab) t.focus();
+            if (tabsBar && tabsBar.scrollWidth > tabsBar.clientWidth) {
+                const relLeft = t.offsetLeft - tabsBar.offsetLeft;
+                const left = relLeft - (tabsBar.clientWidth / 2) + (t.offsetWidth / 2);
+                tabsBar.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+            }
         }
     });
 
@@ -55,9 +65,10 @@ function showAll() {
     body.classList.remove('tabbed');
     body.classList.add('show-all');
     if (allToggle) allToggle.setAttribute('aria-pressed', 'true');
-    tabs.forEach(t => {
+    tabs.forEach((t, idx) => {
         t.classList.remove('active');
         t.setAttribute('aria-selected', 'false');
+        t.setAttribute('tabindex', idx === 0 ? '0' : '-1');
     });
 }
 
@@ -90,12 +101,27 @@ function navigateToHash(hash, smooth = false) {
     }
 }
 
-tabs.forEach(t => {
+tabs.forEach((t, index) => {
     t.addEventListener('click', () => {
         const id = t.dataset.tab;
         showTab(id, true);
         if (history.pushState && location.hash !== '#' + id) {
             history.pushState({ tab: id }, '', '#' + id);
+        }
+    });
+
+    t.addEventListener('keydown', (e) => {
+        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+        e.preventDefault();
+        let nextIdx = index;
+        if (e.key === 'ArrowRight') nextIdx = (index + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (index - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+        const nextId = tabs[nextIdx].dataset.tab;
+        showTab(nextId, true, true);
+        if (history.pushState && location.hash !== '#' + nextId) {
+            history.pushState({ tab: nextId }, '', '#' + nextId);
         }
     });
 });
@@ -136,6 +162,29 @@ if (allToggle) {
     });
 }
 
+// --- 3. Bouton discret "Copier l'email" ---
+const copyBtn = document.querySelector('[data-copy-email]');
+if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.dataset.copyEmail;
+        try {
+            await navigator.clipboard.writeText(email);
+            copyBtn.classList.add('copied');
+            const labelFr = copyBtn.querySelector('[lang="fr"]');
+            const labelEn = copyBtn.querySelector('[lang="en"]');
+            if (labelFr) labelFr.textContent = 'Copié ✓';
+            if (labelEn) labelEn.textContent = 'Copied ✓';
+            setTimeout(() => {
+                copyBtn.classList.remove('copied');
+                if (labelFr) labelFr.textContent = 'Copier';
+                if (labelEn) labelEn.textContent = 'Copy';
+            }, 2000);
+        } catch (_) {
+            window.location.href = 'mailto:' + email;
+        }
+    });
+}
+
 window.addEventListener('popstate', () => {
     navigateToHash(location.hash, false);
 });
@@ -144,5 +193,5 @@ window.addEventListener('hashchange', () => {
     navigateToHash(location.hash, true);
 });
 
-// Initialisation selon le hash éventuel (#ppp, #mobilite, #ppp-docs, #contact, etc.)
+// Initialisation
 navigateToHash(location.hash, false);
