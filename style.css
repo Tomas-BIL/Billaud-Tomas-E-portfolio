@@ -806,16 +806,610 @@ body.show-all .panel-heading {
 }
 
 /* =========================================================
-   BASE PROPRE TEMPORAIRE POUR ONGLETS 2–6 (avant Passes 2 & 3)
+   PASSE 2 : ONGLETS 2 à 5 (#parcours, #mobilite, #rse, #sport)
    ========================================================= */
-.table-wrap { overflow-x: auto; border: 1px solid var(--border-hairline); }
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border-hairline); vertical-align: top; }
-th { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; background: var(--bg-subtle); color: var(--text-primary); }
-.plain { padding-left: 18px; margin: 0; }
-.plain li { margin-bottom: 8px; }
-.source-note { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); margin-top: 12px; }
-.doc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px; }
+
+/* ---------- Gantt CSS (#parcours #education) ---------- */
+.gantt {
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+    padding: 20px 24px 18px;
+    margin-bottom: 12px;
+}
+.g-axis {
+    position: relative;
+    height: 22px;
+    border-bottom: 1px solid var(--border-strong);
+    margin-bottom: 14px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-muted);
+}
+.g-axis span {
+    position: absolute;
+    left: calc(var(--s) / 9 * 100%);
+    transform: translateX(-50%);
+    top: 0;
+}
+.g-axis span:first-child { transform: none; }
+.g-axis span:last-child { transform: translateX(-100%); }
+
+.g-row {
+    position: relative;
+    height: 30px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border-hairline);
+}
+.g-row:last-child { margin-bottom: 0; border-bottom: none; }
+
+.g-bar {
+    position: absolute;
+    top: 2px;
+    left: calc(var(--s) / 9 * 100%);
+    width: calc((var(--e) - var(--s)) / 9 * 100%);
+    height: 24px;
+    background: var(--text-primary);
+    color: var(--dark-text);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-right: 1px solid var(--bg-page);
+}
+.g-bar.g-plan {
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--bg-subtle),
+        var(--bg-subtle) 4px,
+        var(--border-hairline) 4px,
+        var(--border-hairline) 8px
+    );
+    color: var(--text-primary);
+    border: 1px solid var(--text-primary);
+}
+.g-row.g-jobs {
+    height: 26px;
+    margin-top: 6px;
+}
+.g-dot {
+    position: absolute;
+    left: calc(var(--s) / 9 * 100%);
+    top: 4px;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.g-dot::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--accent-signal);
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.g-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin: 0 0 28px;
+}
+.g-legend .lg {
+    display: inline-block;
+    width: 12px;
+    height: 10px;
+    margin-right: -10px;
+    vertical-align: middle;
+}
+.lg-study { background: var(--text-primary); }
+.lg-job { width: 8px !important; height: 8px !important; background: var(--accent-signal); }
+.lg-plan {
+    background: repeating-linear-gradient(-45deg, var(--bg-subtle), var(--bg-subtle) 3px, var(--border-hairline) 3px, var(--border-hairline) 6px);
+    border: 1px solid var(--text-primary);
+}
+
+/* ---------- Timeline (Formation & Expériences pro) ---------- */
+ol.timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-hairline);
+}
+ol.timeline li {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 28px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border-hairline);
+    align-items: baseline;
+}
+ol.timeline .when {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+ol.timeline h3 {
+    font-size: 1.08rem;
+    margin-bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+ol.timeline p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.jobs-mini {
+    font-size: 14.5px;
+    line-height: 1.6;
+    padding: 18px 22px;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-subtle);
+    margin: 0;
+}
+
+/* ---------- Compétences (Liste pleine largeur Neozen) ---------- */
+dl.skills-list {
+    margin: 0;
+    border-top: 1px solid var(--border-hairline);
+}
+.skill-row {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 28px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border-hairline);
+    align-items: baseline;
+    transition: background-color 150ms ease;
+}
+.skill-row:hover {
+    background: var(--bg-hover);
+    padding-left: 12px;
+    padding-right: 12px;
+}
+.skill-row dt {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+.skill-row dd {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.62;
+    color: var(--text-secondary);
+}
+.skill-row dd .mono {
+    display: inline-block;
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* ---------- Projets & Tags techniques (.stack, .takeaway) ---------- */
+#projects .cards {
+    grid-template-columns: 1fr 1fr;
+}
+.plain {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.plain li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 10px;
+    font-size: 14.8px;
+    line-height: 1.58;
+}
+.plain li:last-child { margin-bottom: 0; }
+.plain li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 4px;
+    height: 4px;
+    background: var(--text-primary);
+}
+.stack {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-primary);
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-subtle);
+    padding: 1px 6px;
+    margin-right: 6px;
+}
+.takeaway {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-hairline);
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+/* ---------- Tableaux éditoriaux (#mobilite & #rse) ---------- */
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+    margin-bottom: 20px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.2px;
+    line-height: 1.5;
+}
+th, td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-hairline);
+    vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: var(--bg-hover); }
+th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-strong);
+}
+
+/* ---------- Empreinte carbone ADEME (.carbon-meter) ---------- */
+.carbon-meter {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    padding: 24px 26px;
+    margin: 24px 0 18px;
+}
+.carbon-meter-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+}
+.carbon-cap {
+    color: var(--accent-signal);
+    border: 1px solid var(--accent-signal);
+    padding: 2px 8px;
+    font-size: 11px;
+}
+.carbon-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.carbon-row {
+    display: grid;
+    grid-template-columns: 290px 1fr 145px;
+    gap: 16px;
+    align-items: center;
+}
+.carbon-label {
+    font-size: 13.8px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+.carbon-track {
+    position: relative;
+    height: 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    border-right: 2px dashed var(--accent-signal);
+}
+.carbon-fill {
+    display: block;
+    height: 100%;
+    width: max(5px, calc(var(--val) / 6 * 100%));
+    background: var(--accent-ok);
+}
+.carbon-fill.is-flight {
+    background: var(--accent-signal);
+}
+.carbon-val {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* ---------- RSE : Bloc sombre .feature (BDD) & ODD UNESCO ---------- */
+.feature {
+    background: var(--dark-bg);
+    color: var(--dark-text-secondary);
+    border: 1px solid var(--dark-border);
+    padding: 36px 38px;
+    margin-bottom: 32px;
+}
+.feature .meta {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--dark-text-secondary);
+    margin-bottom: 10px;
+}
+.feature .meta::before {
+    content: "// ";
+}
+.feature h3 {
+    font-size: 1.35rem;
+    color: var(--dark-text);
+    margin-bottom: 14px;
+}
+.feature p {
+    color: var(--dark-text-secondary);
+    font-size: 15px;
+}
+.feature strong {
+    color: var(--dark-text);
+}
+.feature .plain {
+    margin: 14px 0 20px;
+}
+.feature .plain li {
+    color: var(--dark-text);
+}
+.feature .plain li::before {
+    width: 3px;
+    height: 3px;
+    background: var(--dark-text);
+}
+.feature .takeaway {
+    border-top-color: var(--dark-border);
+    color: var(--dark-text-secondary);
+}
+
+/* Badges ODD UNESCO rectangulaires 0px */
+.sdg-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.sdg-tag {
+    display: inline-flex;
+    align-items: stretch;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 12.5px;
+    line-height: 1.3;
+    padding-right: 10px;
+    gap: 8px;
+    align-items: center;
+}
+.sdg-code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: var(--text-primary);
+    color: var(--dark-text);
+    padding: 4px 8px;
+    white-space: nowrap;
+}
+.feature .sdg-tag {
+    border-color: var(--dark-border);
+    background: var(--dark-surface);
+    color: var(--dark-text);
+}
+.feature .sdg-code {
+    background: var(--dark-text);
+    color: var(--dark-bg);
+}
+
+/* Listes associatives Neozen (.list-lines) */
+.list-lines {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--border-hairline);
+}
+.list-lines > li {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border-hairline);
+}
+.list-lines > li h3 {
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ---------- Sport & Passions (#sport) ---------- */
+.moto-feature {
+    border: 1px solid var(--border-hairline);
+    padding: 28px 30px;
+    margin-bottom: 20px;
+    background: var(--bg-surface);
+}
+.moto-feature h3 { margin-bottom: 10px; }
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+.gallery-portrait {
+    grid-template-columns: repeat(2, 1fr);
+}
+.gallery .photo {
+    margin: 0;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-subtle);
+    padding: 8px;
+}
+.gallery .photo img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--radius-media);
+}
+.gallery-portrait .photo img {
+    aspect-ratio: 3 / 4;
+}
+
+/* Échelle visuelle de course (.race-scale) */
+.race-scale {
+    position: relative;
+    height: 112px;
+    margin: 28px 0 18px;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+    padding: 0 28px;
+}
+.race-scale::before {
+    content: "";
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    top: 56px;
+    height: 1px;
+    background: var(--border-strong);
+}
+.rs-zero {
+    position: absolute;
+    left: 28px;
+    top: 64px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+.rs-mark {
+    position: absolute;
+    left: calc(28px + (100% - 56px) * (var(--d) / 42.5));
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+.rs-mark b {
+    color: var(--text-primary);
+    font-weight: 700;
+    margin-right: 4px;
+}
+.rs-mark::before {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 16px;
+    background: var(--border-strong);
+}
+.rs-mark.up {
+    top: 16px;
+}
+.rs-mark.up::before {
+    top: 24px;
+    left: 0;
+}
+.rs-mark.down {
+    top: 76px;
+}
+.rs-mark.down::before {
+    top: -20px;
+    left: 0;
+}
+.rs-mark.left {
+    transform: translateX(-100%);
+    padding-right: 8px;
+}
+.rs-mark.left::before {
+    left: auto;
+    right: 0;
+}
+.rs-mark.goal {
+    color: var(--accent-signal);
+    font-weight: 600;
+}
+.rs-mark.goal b {
+    color: var(--accent-signal);
+}
+.rs-mark.goal::before {
+    background: var(--accent-signal);
+    width: 2px;
+}
+
+.race-list-mobile {
+    display: none;
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    border-top: 1px solid var(--border-hairline);
+}
+.race-list-mobile li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+}
+
+.source-note {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 14px;
+    line-height: 1.5;
+}
+.doc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+}
 
 /* =========================================================
    RESPONSIVE (TABLETTE & MOBILE < 768px)
@@ -900,4 +1494,30 @@ th { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; 
         align-items: flex-start;
         padding: 24px 18px;
     }
+
+    /* Passe 2 Mobile */
+    .gantt { display: none; }
+    .g-legend { display: none; }
+    ol.timeline li {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 18px 0;
+    }
+    .skill-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 18px 0;
+    }
+    .skill-row:hover { padding-left: 0; padding-right: 0; }
+    #projects .cards { grid-template-columns: 1fr; }
+    .carbon-meter { padding: 18px 16px; }
+    .carbon-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+    .carbon-val { text-align: left; }
+    .feature { padding: 24px 18px; }
+    .gallery-portrait { grid-template-columns: 1fr; }
+    .race-scale { display: none; }
+    .race-list-mobile { display: block; }
 }
