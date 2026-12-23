@@ -752,6 +752,8 @@ td:first-child { font-weight: 700; color: var(--ink); }
 }
 .gallery:not(:has(figure)) { display: none; }
 .gallery:has(> figure:only-child) { max-width: 520px; }
+.gallery-portrait { max-width: 680px; }
+.gallery-portrait .photo img { aspect-ratio: 3 / 4; object-position: center; }
 .photo { margin: 0; background: var(--card); border: 1px solid var(--line-dark); border-radius: 6px; padding: 6px; }
 .photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 22%; border-radius: 3px; }
 
