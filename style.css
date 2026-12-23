@@ -903,6 +903,109 @@ td:first-child { font-weight: 700; color: var(--ink); }
 }
 .slide-plan li::marker { color: var(--accent); font-weight: 700; }
 
+/* Empreinte carbone mobilité (plafond N7 6 t eqCO2) */
+.carbon-meter {
+    background: var(--card);
+    border: 1px solid var(--line-dark);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin: 18px 0 20px;
+}
+.carbon-meter-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 16px;
+    margin-bottom: 14px;
+    font: 700 .78rem var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--ink);
+}
+.carbon-cap { color: var(--accent); }
+.carbon-bars { display: flex; flex-direction: column; gap: 11px; }
+.carbon-row {
+    display: grid;
+    grid-template-columns: 260px 1fr 136px;
+    gap: 8px 14px;
+    align-items: center;
+    font-size: .86rem;
+}
+.carbon-label { color: var(--ink); font-weight: 600; line-height: 1.35; }
+.carbon-track {
+    position: relative;
+    height: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line-dark);
+    border-radius: 3px;
+    overflow: hidden;
+}
+.carbon-fill {
+    display: block;
+    height: 100%;
+    min-width: 3px;
+    width: calc(var(--val) / 6 * 100%);
+    background: var(--ink);
+    border-radius: 2px;
+}
+.carbon-fill.is-flight { background: var(--accent); }
+.carbon-val {
+    font: 600 .8rem var(--mono);
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Badges ODD UNESCO sobres */
+.sdg-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+}
+.sdg-tag {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    font: 500 .76rem var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line-dark);
+    border-radius: 4px;
+    padding: 2px 8px;
+    line-height: 1.45;
+}
+.sdg-code {
+    font: 700 .72rem var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--accent);
+}
+
+/* Bibliographie norme IEEE */
+.bib-list {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+    border-top: 1px solid var(--line);
+}
+.bib-list li {
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    gap: 8px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: .9rem;
+    line-height: 1.55;
+}
+.bib-num {
+    font: 700 .82rem var(--mono);
+    color: var(--accent);
+}
+
 /* =========================================================
    RESPONSIVE
    ========================================================= */
@@ -969,6 +1072,8 @@ td:first-child { font-weight: 700; color: var(--ink); }
     .timeline li, .contact-list li { grid-template-columns: 1fr; gap: 4px; }
     .traj-branch { grid-template-columns: 1fr; gap: 4px; }
     .traj-badge { justify-self: start; }
+    .carbon-row { grid-template-columns: 1fr auto; gap: 4px 10px; }
+    .carbon-track { grid-column: 1 / -1; order: 3; }
     .tab-pager { flex-wrap: wrap; }
     .footer { flex-direction: column; align-items: flex-start; }
 }
