@@ -603,8 +603,11 @@ body.show-all .panel-heading {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: flex-start;
+    gap: 6px;
+}
+.card .meta .tag {
+    margin-left: auto;
 }
 .card h3 {
     font-size: 1.05rem;
@@ -1403,12 +1406,281 @@ th {
     margin-top: 14px;
     line-height: 1.5;
 }
+.card-highlight .source-note {
+    color: var(--dark-text-secondary);
+}
 .doc-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-top: auto;
-    padding-top: 12px;
+    padding-top: 14px;
+}
+.btn-sm {
+    padding: 8px 13px;
+    font-size: 11px;
+}
+.card-highlight .btn-primary {
+    background: var(--dark-text);
+    color: var(--dark-bg);
+    border-color: var(--dark-text);
+}
+.card-highlight .btn-primary:hover {
+    background: transparent;
+    color: var(--dark-text);
+}
+code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    padding: 1px 5px;
+    color: var(--text-primary);
+}
+
+/* =========================================================
+   PASSE 3 : ONGLET 6 (#ppp), MODE SHOW-ALL & @MEDIA PRINT
+   ========================================================= */
+
+/* ---------- Sous-navigation PPP (.ppp-subnav) ---------- */
+.ppp-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.ppp-subnav .subnav-label {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+.ppp-subnav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 4px 0;
+    border-bottom: 1px solid transparent;
+    transition: color 150ms ease, border-color 150ms ease;
+}
+.ppp-subnav a:hover {
+    color: var(--text-primary);
+    border-bottom-color: var(--border-strong);
+}
+
+/* ---------- Schéma Trajectoire Design Thinking (.traj-diagram) ---------- */
+.traj-diagram {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1.55fr) 26px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    margin-top: 18px;
+}
+.traj-col {
+    min-width: 0;
+}
+.traj-arrow {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: center;
+    user-select: none;
+}
+.traj-stage {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    padding: 22px 20px;
+}
+.traj-period {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+.traj-stage h4,
+.traj-branch h4 {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    margin: 0 0 8px;
+}
+.traj-stage p,
+.traj-branch p {
+    font-size: 13.8px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    margin: 0;
+}
+.traj-branches {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.traj-branch {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 14px;
+    align-items: start;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+    padding: 15px 16px;
+}
+.traj-branch:first-child {
+    border-color: var(--border-strong);
+}
+.traj-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 4px 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+}
+.traj-branch:first-child .traj-badge {
+    background: var(--text-primary);
+    color: var(--dark-text);
+}
+.traj-goal {
+    background: var(--dark-bg);
+    border-color: var(--dark-border);
+    color: var(--dark-text-secondary);
+}
+.traj-goal .traj-period {
+    color: var(--dark-text-secondary);
+}
+.traj-goal h4 {
+    color: var(--dark-text);
+}
+.traj-goal p {
+    color: var(--dark-text-secondary);
+}
+.traj-goal strong {
+    color: var(--dark-text);
+}
+
+/* ---------- Offres & Slides (#ppp-docs) & Réseau (#ppp-network) ---------- */
+#ppp-docs .cards {
+    grid-template-columns: repeat(3, 1fr);
+}
+#ppp-docs .card-wide {
+    grid-column: 1 / -1;
+}
+#ppp-network .cards {
+    grid-template-columns: repeat(2, 1fr);
+}
+.card .role {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+.card-highlight .role {
+    color: var(--dark-text);
+}
+.slide-plan {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 8px;
+    border-top: 1px solid var(--dark-border);
+}
+.slide-plan li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--dark-border);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--dark-text-secondary);
+}
+.slide-plan li strong {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--dark-text);
+    margin-right: 6px;
+}
+
+/* ---------- Timeline Pro (#ppp-work .future) ---------- */
+ol.timeline.timeline-pro li.future {
+    background: var(--bg-subtle);
+    padding-left: 18px;
+    padding-right: 18px;
+    border-left: 2px solid var(--accent-signal);
+}
+ol.timeline.timeline-pro li.future .when {
+    color: var(--accent-signal);
+}
+
+/* ---------- Bibliographie IEEE (#ppp-sources .bib-list) ---------- */
+ol.bib-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+    border-top: 1px solid var(--border-hairline);
+}
+ol.bib-list li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-hairline);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    align-items: baseline;
+}
+.bib-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+ol.bib-list a {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+ol.bib-list a:hover {
+    color: var(--text-secondary);
+}
+
+/* ---------- Mode « Tout voir » (body.show-all) ---------- */
+body.show-all .panel-heading {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    padding-top: 32px;
+    padding-bottom: 12px;
+    margin-top: 16px;
+    border-top: 2px solid var(--border-strong);
+}
+body.show-all .panel-heading::before {
+    content: "// ";
+    color: var(--text-muted);
+}
+body.show-all .tab-panel:first-child .panel-heading {
+    margin-top: 0;
+    border-top: none;
 }
 
 /* =========================================================
@@ -1419,6 +1691,15 @@ th {
     .hero-text { border-right: none; border-bottom: 1px solid var(--border-hairline); padding: 36px 28px; }
     .kpi-row-4 { grid-template-columns: repeat(2, 1fr); }
     .cards { grid-template-columns: 1fr 1fr; }
+    #ppp-docs .cards { grid-template-columns: 1fr; }
+    .traj-diagram {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .traj-arrow {
+        transform: rotate(90deg);
+        padding: 4px 0;
+    }
 }
 
 @media (max-width: 768px) {
@@ -1520,4 +1801,109 @@ th {
     .gallery-portrait { grid-template-columns: 1fr; }
     .race-scale { display: none; }
     .race-list-mobile { display: block; }
+
+    /* Passe 3 Mobile */
+    #ppp-network .cards {
+        grid-template-columns: 1fr;
+    }
+    .ppp-subnav {
+        gap: 8px 14px;
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+    .traj-branch {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    .traj-badge {
+        justify-self: start;
+    }
+    ol.bib-list li {
+        grid-template-columns: 36px 1fr;
+        gap: 8px;
+        font-size: 13.2px;
+    }
+}
+
+/* =========================================================
+   IMPRESSION (@media print)
+   ========================================================= */
+@media print {
+    * {
+        background: transparent !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+    body {
+        background: #FFFFFF !important;
+        font-size: 11pt;
+        line-height: 1.45;
+    }
+    .topbar,
+    .tab-pager,
+    .ppp-subnav,
+    .copy-btn,
+    .back-top,
+    .doc-actions,
+    .hero-actions {
+        display: none !important;
+    }
+    .tab-panel {
+        display: block !important;
+    }
+    .panel-heading {
+        display: block !important;
+        font-family: var(--font-mono);
+        font-size: 10pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        border-top: 1.5pt solid #000000;
+        padding-top: 10pt;
+        margin-top: 18pt;
+    }
+    .wrap {
+        max-width: 100%;
+        padding: 0;
+    }
+    .block {
+        padding-top: 14pt;
+        padding-bottom: 14pt;
+    }
+    .card,
+    .card-highlight,
+    .feature,
+    #contact,
+    .traj-stage,
+    .traj-branch,
+    .traj-goal,
+    .carbon-meter,
+    .gantt,
+    .footer {
+        background: #FFFFFF !important;
+        border-color: #333333 !important;
+    }
+    .card,
+    .feature,
+    .traj-stage,
+    .traj-branch,
+    .carbon-meter,
+    .gantt,
+    tr,
+    ol.timeline li,
+    ol.bib-list li {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    .carbon-fill {
+        background: #333333 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .carbon-fill.is-flight {
+        background: #D9381E !important;
+    }
+    a {
+        text-decoration: underline;
+    }
 }
